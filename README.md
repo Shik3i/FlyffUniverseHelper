@@ -47,6 +47,18 @@ A lightweight, secure, and privacy-focused browser extension designed specifical
 
 ---
 
+## Release Verification
+
+Release ZIPs carry a signed [artifact attestation](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations) that ties the download to this repository and the workflow that built it:
+
+```bash
+gh attestation verify KoalaFlyff.zip -R Shik3i/FlyffUniverseHelper
+```
+
+Older releases were published without an attestation.
+
+---
+
 <div align="center">
   <i>Created with ❤️ for the Flyff Universe community.</i>
 </div>

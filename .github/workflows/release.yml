@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
+      attestations: write
 
     steps:
       - name: Checkout repository
@@ -47,6 +49,11 @@ jobs:
             exit 1
           fi
           echo "✅ Zip file created successfully ($zip_size bytes)"
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: KoalaFlyff.zip
 
       - name: Upload Release Asset
         uses: softprops/action-gh-release@v2
